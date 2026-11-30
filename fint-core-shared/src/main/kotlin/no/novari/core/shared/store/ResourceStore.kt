@@ -197,23 +197,23 @@ class ResourceStore(
         collectionName,
     )
 
+    /**
+     * Gets all the resources that matches index id = [idValue].
+     * Then chooses the correct [ResourceEntry] based on [idField].
+     */
     fun findByIdentifier(
         idField: String,
         idValue: String,
         collectionName: String,
     ): ResourceEntry? {
-        val query =
-            Query.query(
-                Criteria.where("identifiers").elemMatch(
-                    Criteria
-                        .where("field")
-                        .`is`(idField)
-                        .and("value")
-                        .`is`(idValue),
-                ),
-            )
+        val query = Query.query(Criteria.where("identifiers.value").`is`(idValue))
 
-        return template.findOne<ResourceEntry>(query, collectionName)
+        return template.stream(query, ResourceEntry::class.java, collectionName).use { candidates ->
+            candidates
+                .filter { entry -> entry.identifiers.any { it.field == idField && it.value == idValue } }
+                .findFirst()
+                .orElse(null)
+        }
     }
 
     fun findAll(
@@ -521,6 +521,10 @@ class ResourceStore(
                 .on("identifiers.value", Sort.Direction.ASC)
                 .named(IDENTIFIERS_INDEX),
         )
+
+        template.indexOps(collectionName).createIndex(
+            Index().on("identifiers.value", Sort.Direction.ASC).named(IDENTIFIER_VALUES_INDEX),
+        )
     }
 
     companion object {
@@ -528,5 +532,6 @@ class ResourceStore(
         const val LAST_MODIFIED_INDEX = "last_modified"
         const val LAST_DELIVERED_INDEX = "last_delivered"
         const val IDENTIFIERS_INDEX = "identifiers"
+        const val IDENTIFIER_VALUES_INDEX = "identifier_values"
     }
 }
