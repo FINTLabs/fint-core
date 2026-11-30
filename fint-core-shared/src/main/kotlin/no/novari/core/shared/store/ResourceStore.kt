@@ -203,11 +203,10 @@ class ResourceStore(
         idValue: String,
         collectionName: String,
     ): ResourceEntry? {
-        // The read asks for the value alone and the field is checked here. Azure DocumentDB walks
-        // every entry of an index on field and value together, so that lookup gets slower as the
-        // collection grows. An index on the value alone is read straight to the entry.
+        // Lookup the resources that contains the idValue of the Request
         val query = Query.query(Criteria.where("identifiers.value").`is`(idValue))
 
+        // Finds any resources that matches idValue, thereafter chooses the correct one based on idField
         return template.stream(query, ResourceEntry::class.java, collectionName).use { candidates ->
             candidates
                 .filter { entry -> entry.identifiers.any { it.field == idField && it.value == idValue } }
