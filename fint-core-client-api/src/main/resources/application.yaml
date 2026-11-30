@@ -32,6 +32,11 @@ spring:
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
 
 management:
+  metrics:
+    observations:
+      # Spring Boot 4.2 stopped creating the timers for work in progress. Dashboards read
+      # http_server_requests_active_seconds from them.
+      include-active-long-task-timer: true
   endpoint:
     health:
       probes:
