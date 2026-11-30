@@ -370,6 +370,7 @@ sides are list-valued.
 
 | Source relation | Target resource | Back-relation | Kind |
 |---|---|---|---|
+| `programomrade` | `utdanning/utdanningsprogram/programomrade` | `fag` | Many to many |
 | `skole` | `utdanning/utdanningsprogram/skole` | `fag` | Many to many |
 
 ## `utdanning/timeplan/faggruppe`
@@ -417,7 +418,6 @@ sides are list-valued.
 
 | Source relation | Target resource | Back-relation | Kind |
 |---|---|---|---|
-| `fag` | `utdanning/timeplan/fag` | `programomrade` | Many to many |
 | `trinn` | `utdanning/utdanningsprogram/arstrinn` | `programomrade` | Many to many |
 | `utdanningsprogram` | `utdanning/utdanningsprogram/utdanningsprogram` | `programomrade` | Many to many |
 
