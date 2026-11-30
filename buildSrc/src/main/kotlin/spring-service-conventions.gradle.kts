@@ -32,6 +32,20 @@ configurations {
     }
 }
 
+configurations.matching { it.name.startsWith("ktlint") }.configureEach {
+    withDependencies {
+        // ktlint uses its own Kotlin dependencies.
+        // The application can compile and run with a newer Kotlin version.
+        // Apply this rule after the Spring rules to use the versions specified by ktlint.
+        resolutionStrategy.eachDependency {
+            val requestedVersion = requested.version
+            if (requested.group == "org.jetbrains.kotlin" && !requestedVersion.isNullOrBlank()) {
+                useVersion(requestedVersion)
+            }
+        }
+    }
+}
+
 dependencies {
     constraints {
         implementation("at.yawk.lz4:lz4-java:1.11.4") {
