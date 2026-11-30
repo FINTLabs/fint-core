@@ -40,6 +40,15 @@ patches:
           permission: admin
   - target:
       kind: Application
+      name: fint-core-client-api
+    patch: |-
+      - op: add
+        path: /spec/kafka/acls/-
+        value:
+          topic: "*.fint-core.*"
+          permission: admin
+  - target:
+      kind: Application
       name: fint-core-adapter-gateway
     patch: |-
       - op: add
