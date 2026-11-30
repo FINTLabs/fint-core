@@ -197,16 +197,17 @@ class ResourceStore(
         collectionName,
     )
 
-    /** The entry that holds [idValue] under the identifier named [idField]. */
+    /**
+     * Gets all the resources that matches index id = [idValue].
+     * Then chooses the correct [ResourceEntry] based on [idField].
+     */
     fun findByIdentifier(
         idField: String,
         idValue: String,
         collectionName: String,
     ): ResourceEntry? {
-        // Lookup the resources that contains the idValue of the Request
         val query = Query.query(Criteria.where("identifiers.value").`is`(idValue))
 
-        // Finds any resources that matches idValue, thereafter chooses the correct one based on idField
         return template.stream(query, ResourceEntry::class.java, collectionName).use { candidates ->
             candidates
                 .filter { entry -> entry.identifiers.any { it.field == idField && it.value == idValue } }
