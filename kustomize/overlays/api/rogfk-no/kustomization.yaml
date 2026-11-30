@@ -8,3 +8,15 @@ components:
   - ../../../components/okonomi-regnskap
   - ../../../components/administrasjon
   - ../../../components/org
+patches:
+  # A relation edge rebuild writes each batch in one transaction, and DocumentDB drops a transaction
+  # that takes too long. This database is slow, and the fag rebuild failed here with 500 in a batch.
+  - target:
+      kind: Application
+      name: fint-core-adapter-gateway
+    patch: |-
+      - op: add
+        path: /spec/env/-
+        value:
+          name: FINT_RELATION_EDGES_REBUILD_BATCH_SIZE
+          value: "25"
