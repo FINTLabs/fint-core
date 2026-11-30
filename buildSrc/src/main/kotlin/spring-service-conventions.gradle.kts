@@ -58,7 +58,7 @@ dependencies {
 
     runtimeOnly("io.micrometer:micrometer-registry-prometheus")
 
-    implementation("no.novari:fint-core-information-model:0.8.1")
+    implementation("no.novari:fint-core-information-model:0.8.2")
 }
 
 testing {
