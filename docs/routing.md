@@ -13,11 +13,9 @@ or in fint-infra-tools.
 | `/utdanning/larling`, `/utdanning/ot` | client-api | client-api | client-api |
 | `/utdanning/kodeverk/otenhet`, `otstatus` | client-api | client-api | client-api |
 | rest of `/utdanning` | client-api for V4, otherwise core 1 | client-api | client-api |
-| `/okonomi/regnskap` | client-api | client-api | client-api |
-| `/okonomi/faktura`, `/okonomi/kodeverk` | core 1 | client-api | client-api |
 | `/felles` except `/felles/kodeverk` | client-api | client-api | client-api |
 | `/felles/kodeverk` | core 1 | core 1 | client-api |
-| `/ressurs`, `/personvern` | client-api | client-api | client-api |
+| `/okonomi`, `/ressurs`, `/personvern` | client-api | client-api | client-api |
 | `/administrasjon` | client-api for rogfk, telemark, trondelag and vestfold, otherwise core 1 | client-api for rogfk, telemark, trondelag and vestfold, otherwise core 1 | client-api |
 | `/arkiv`, `/profilbilde` | core 1 | core 1 | client-api |
 | `/{domain}/{package}/provider` | never the client-api | never the client-api | never the client-api |

@@ -35,10 +35,7 @@ check() {
 ADMIN_ORGS="rogfk.no telemarkfylke.no trondelagfylke.no vestfoldfylke.no"
 # Environments where core 1 serves utdanning next to the client-api, so only V4 reaches the client-api there.
 UTDANNING_GATED_ENVS="api"
-# Environments where core 1 serves okonomi faktura and kodeverk, so only regnskap reaches the client-api there.
-OKONOMI_SPLIT_ENVS="api"
-# Test orgs the client-api serves whole, apart from felles kodeverk. The header gate and the package
-# split do not apply to them.
+# Test orgs the client-api serves whole, apart from felles kodeverk. The header gate does not apply to them.
 WHOLE_ORGS="novari.no"
 # Environments where arkiv stays on core 1 for every org, the whole orgs and the orgs with no overlay included.
 ARKIV_CORE1_ENVS="beta"
@@ -64,7 +61,6 @@ while read -r env org host id enabled; do
   whole=0; has "$id" "$WHOLE_ORGS" && whole=1
   # where core 1 serves these utdanning packages as V3, only V4 reaches the client-api. Larling and ot have no core 1.
   gate_utdanning=0; [ $whole = 0 ] && has "$env" "$UTDANNING_GATED_ENVS" && gate_utdanning=1
-  split_okonomi=0; [ $whole = 0 ] && has "$env" "$OKONOMI_SPLIT_ENVS" && split_okonomi=1
   if [ $gate_utdanning = 1 ]; then
     gated /utdanning/elev/ /utdanning/kodeverk/ /utdanning/kodeverk/skolear/ /utdanning/timeplan/ /utdanning/utdanningsprogram/ /utdanning/vurdering/ /utdanning/vurdering/elevvurdering/
   else
@@ -75,15 +71,9 @@ while read -r env org host id enabled; do
   always client-api /utdanning/kodeverk/otenhet/ /utdanning/kodeverk/otstatus/
   # these vurdering resources never reach core 1, whatever the headers
   always client-api /utdanning/vurdering/karakterverdi/ /utdanning/vurdering/elevfravar/ /utdanning/vurdering/fravarsregistrering/
-  # okonomi goes by package, not by header. Where core 1 serves faktura and kodeverk, only regnskap reaches the client-api.
-  if [ $split_okonomi = 1 ]; then
-    always core1 /okonomi/faktura/ /okonomi/kodeverk/
-  else
-    always client-api /okonomi/faktura/ /okonomi/kodeverk/
-  fi
-  always client-api /okonomi/regnskap/
+  always client-api /okonomi/faktura/ /okonomi/kodeverk/ /okonomi/regnskap/
   always client-api /felles/person/ /ressurs/datautstyr/ /personvern/samtykke/ /personvern/kodeverk/
-  always core1 /felles/kodeverk/ /utdanning/elev/provider/ /administrasjon/personal/provider/
+  always core1 /felles/kodeverk/ /utdanning/elev/provider/ /administrasjon/personal/provider/ /okonomi/faktura/provider/
   if [ $whole = 1 ] || { has "$id" "$ADMIN_ORGS" && [ "$enabled" = 1 ]; }; then
     always client-api "${admin[@]}"
   elif ! has "$id" "$ADMIN_ORGS"; then
