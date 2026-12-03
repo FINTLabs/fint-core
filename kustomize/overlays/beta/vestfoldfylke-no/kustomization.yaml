@@ -5,6 +5,5 @@ resources:
   - org-values.yaml
 components:
   - ../../../components/utdanning
-  - ../../../components/okonomi
   - ../../../components/administrasjon
   - ../../../components/org
