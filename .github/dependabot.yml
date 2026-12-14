@@ -90,8 +90,10 @@ updates:
       - "dependencies"
       - "docker-compose"
     ignore:
+      # Keep Postgres and kafka aligned with the version used in Azure.
       - dependency-name: "confluentinc/cp-kafka"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "postgres"
     commit-message:
       prefix: "deps"
       include: "scope"
