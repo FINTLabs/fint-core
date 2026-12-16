@@ -35,7 +35,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
       - run: ./gradlew :fint-core-client-api:check
 
   adapter-gateway:
@@ -48,7 +48,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
       - run: ./gradlew :fint-core-adapter-gateway:check
 
   shared:
@@ -61,7 +61,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
       - run: ./gradlew :fint-core-shared:check
 
   ci-ok:
